@@ -1,0 +1,69 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bike Repairing Guys - Berlin</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; margin:0; padding:0; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+  .container { background:white; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.2); width:90%; max-width:400px; }
+  h1 { text-align:center; margin-bottom:5px; }
+  p { text-align:center; font-size:0.9em; color:#555; }
+  input, select, button { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+  button { background:#4CAF50; color:white; border:none; cursor:pointer; }
+  button:hover { background:#45a049; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Bike Repairing Guys</h1>
+  <p>Berlin (9 AM - 5 PM) · Home & Shop Service</p>
+
+  <input type="text" placeholder="Full Name" id="name" required>
+  <input type="text" placeholder="Phone Number (WhatsApp OTP)" id="phone" required>
+  <input type="text" placeholder="Address" id="address" required>
+
+  <select id="service">
+    <option value="">Select Repair Type</option>
+    <option>Puncture</option>
+    <option>Brake Issue</option>
+    <option>Gear Problem</option>
+    <option>Full Service</option>
+    <option>Home Service</option>
+    <option>Visit Our Shop</option>
+  </select>
+
+  <input type="date" id="date" required>
+  <button onclick="bookAppointment()">Book Appointment</button>
+
+  <p id="confirmation"></p>
+</div>
+
+<script>
+function bookAppointment() {
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const address = document.getElementById('address').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+
+  if (!name || !phone || !address || !service || !date) {
+    alert('Please fill all fields');
+    return;
+  }
+
+  // Here you can connect to backend later
+  console.log({ name, phone, address, service, date });
+
+  document.getElementById('confirmation').innerText = 
+    '✅ Booking received. We will call you shortly.';
+    
+  // Clear form
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('address').value = '';
+  document.getElementById('service').value = '';
+  document.getElementById('date').value = '';
+}
+</script>
+</body>
+</html>
